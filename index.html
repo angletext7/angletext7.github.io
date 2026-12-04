@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大牛破解论坛官网_逆向工具与破解资源交流_安卓脱壳与安全研究</title>
+<meta name="description" content="大牛破解论坛官网汇集逆向工程、安卓脱壳、抓包调试、注册机分析与安全研究等具体内容条目，提供工具清单、实操解析与社区讨论，适合逆向初学者与安全研究者查阅。">
+<meta name="keywords" content="逆向工程,安卓脱壳,抓包调试,注册机分析,安全研究">
+<style>
+:root{
+  --bg:#0d1117;
+  --bg-soft:#131a23;
+  --panel:#161f2b;
+  --panel-2:#1b2634;
+  --line:#26313f;
+  --line-soft:#1f2937;
+  --text:#e6edf3;
+  --text-dim:#9aa7b6;
+  --text-mute:#6b7889;
+  --accent:#3ddc84;
+  --accent-2:#4aa8ff;
+  --accent-3:#ffb547;
+  --danger:#ff6b6b;
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+  --head-h:62px;
+  --notice-h:38px;
+  --max:1320px;
+  --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{line-height:1.35;margin:0}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+[id]{scroll-margin-top:calc(var(--head-h) + var(--notice-h) + 16px)}
+
+/* ============ 吸顶公告条 ============ */
+.notice-bar{
+  position:sticky;top:0;z-index:60;
+  height:var(--notice-h);
+  background:linear-gradient(90deg,#12351f,#1a2b3d 60%,#2a1f12);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;
+  font-size:13px;
+}
+.notice-bar .wrap{display:flex;align-items:center;gap:12px;width:100%;overflow:hidden}
+.notice-tag{
+  flex:none;background:var(--accent);color:#06210f;font-weight:700;
+  padding:1px 8px;border-radius:4px;font-size:12px;letter-spacing:.5px;
+}
+.notice-list{display:flex;gap:32px;white-space:nowrap;overflow:hidden;color:var(--text-dim)}
+.notice-list b{color:var(--accent-2);font-weight:600}
+
+/* ============ 页头 ============ */
+.site-head{
+  position:sticky;top:var(--notice-h);z-index:55;
+  height:var(--head-h);
+  background:rgba(13,17,23,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.site-head .wrap{display:flex;align-items:center;gap:24px;height:100%}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand-text{font-size:17px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.brand-text small{display:block;font-size:10px;color:var(--text-mute);font-weight:400;letter-spacing:1.5px;line-height:1}
+.nav-main{display:flex;gap:4px;flex:1;overflow:hidden}
+.nav-main a{
+  padding:6px 11px;border-radius:6px;font-size:14px;color:var(--text-dim);
+  white-space:nowrap;transition:.15s;
+}
+.nav-main a:hover{background:var(--panel-2);color:var(--text)}
+.head-actions{display:flex;align-items:center;gap:10px;flex:none}
+.search-box{position:relative}
+.search-box input{
+  width:190px;height:34px;border-radius:17px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);padding:0 14px 0 34px;font-size:13px;font-family:var(--font);
+}
+.search-box input::placeholder{color:var(--text-mute)}
+.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text-mute);pointer-events:none}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:34px;padding:0 16px;border-radius:17px;font-size:13.5px;font-weight:600;
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text);
+  cursor:pointer;transition:.15s;font-family:var(--font);white-space:nowrap;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#06210f}
+.btn-primary:hover{background:#4eea95;color:#06210f}
+
+/* ============ 首屏 ============ */
+.hero{
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 400px at 82% -10%,rgba(61,220,132,.13),transparent 65%),
+    radial-gradient(700px 360px at 8% 110%,rgba(74,168,255,.12),transparent 60%),
+    var(--bg-soft);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 78%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:52px;padding-bottom:52px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--accent);
+  border:1px solid rgba(61,220,132,.35);background:rgba(61,220,132,.08);
+  padding:3px 12px;border-radius:14px;margin-bottom:16px;letter-spacing:.5px;
+}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.hero h1{
+  font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:1px;
+  background:linear-gradient(92deg,#fff 20%,#9ff5c4 60%,#7fc4ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:16px;
+}
+.hero-sub{font-size:16px;color:var(--text-dim);max-width:560px;margin-bottom:10px}
+.hero-sub strong{color:var(--text);font-weight:600}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.hero-tags span{
+  font-size:12.5px;color:var(--text-dim);border:1px solid var(--line);
+  background:var(--panel);padding:3px 11px;border-radius:6px;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:flex;gap:28px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.hero-stats div b{display:block;font-size:21px;color:var(--accent-2);font-weight:700;line-height:1.2}
+.hero-stats div span{font-size:12px;color:var(--text-mute)}
+.hero-visual{
+  position:relative;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(160deg,#151f2b,#0f161f);
+  box-shadow:var(--shadow);padding:18px;overflow:hidden;
+}
+.hero-visual .term-bar{display:flex;gap:6px;margin-bottom:12px}
+.hero-visual .term-bar i{width:9px;height:9px;border-radius:50%;background:#33414f}
+.hero-visual .term-bar i:nth-child(1){background:#ff6b6b}
+.hero-visual .term-bar i:nth-child(2){background:#ffb547}
+.hero-visual .term-bar i:nth-child(3){background:#3ddc84}
+.term-body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.9;color:#8be9b0}
+.term-body .k{color:#7fc4ff}
+.term-body .c{color:#63748a}
+.term-body .w{color:#ffb547}
+.term-body .ok{color:#3ddc84}
+.scan-line{
+  position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(61,220,132,.7),transparent);
+  animation:scan 4.5s linear infinite;opacity:.6;
+}
+@keyframes scan{0%{top:8%}100%{top:94%}}
+@media (prefers-reduced-motion:reduce){.scan-line{animation:none;display:none}}
+
+/* ============ 三栏布局 ============ */
+.layout{
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr) 250px;
+  gap:28px;
+  padding:34px 0 50px;
+}
+.col-left{position:relative}
+.col-left .sticky-inner{position:sticky;top:calc(var(--head-h) + var(--notice-h) + 20px)}
+.side-title{
+  font-size:11.5px;letter-spacing:1.6px;color:var(--text-mute);
+  text-transform:uppercase;margin-bottom:12px;font-weight:700;
+}
+.chan-list{list-style:none;margin:0;padding:0}
+.chan-list li{margin:0 0 2px}
+.chan-list a{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:8px 11px;border-radius:7px;font-size:13.5px;color:var(--text-dim);
+  border-left:2px solid transparent;transition:.15s;
+}
+.chan-list a:hover{background:var(--panel);color:var(--text);border-left-color:var(--accent)}
+.chan-list a .num{font-size:11px;color:var(--text-mute);font-family:ui-monospace,monospace}
+.chan-list a.active{background:rgba(61,220,132,.09);color:var(--accent);border-left-color:var(--accent)}
+.side-card{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--panel);padding:14px;margin-bottom:16px;
+}
+.side-card h3{font-size:13px;margin-bottom:10px;color:var(--text)}
+.side-note{font-size:12.5px;color:var(--text-mute);line-height:1.7}
+.hot-list{list-style:none;margin:0;padding:0;counter-reset:hot}
+.hot-list li{
+  counter-increment:hot;display:flex;gap:9px;align-items:baseline;
+  padding:6px 0;font-size:13px;border-bottom:1px dashed var(--line-soft);
+}
+.hot-list li:last-child{border-bottom:0}
+.hot-list li::before{
+  content:counter(hot);flex:none;width:18px;text-align:center;
+  font-family:ui-monospace,monospace;font-size:11.5px;color:var(--text-mute);
+  font-weight:700;
+}
+.hot-list li:nth-child(1)::before,.hot-list li:nth-child(2)::before,.hot-list li:nth-child(3)::before{color:var(--accent-3)}
+.hot-list a{color:var(--text-dim);flex:1}
+.hot-list a:hover{color:var(--accent)}
+.hot-list .heat{font-size:11px;color:var(--text-mute);font-family:ui-monospace,monospace}
+
+/* ============ 主栏通用 ============ */
+.section{margin-bottom:44px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.sec-head h2{
+  font-size:20px;font-weight:700;letter-spacing:.4px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-head h2::before{
+  content:"";width:4px;height:19px;border-radius:2px;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+}
+.sec-head .sec-desc{font-size:13px;color:var(--text-mute);margin-top:2px}
+.sec-more{font-size:13px;color:var(--accent-2);white-space:nowrap}
+.sec-more:hover{text-decoration:underline}
+
+/* 概览 */
+.overview{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+  padding:22px 24px;font-size:14.5px;color:var(--text-dim);line-height:1.85;
+}
+.overview p:last-child{margin-bottom:0}
+.overview strong{color:var(--text);font-weight:600}
+.overview .kw{color:var(--accent);font-weight:600}
+
+/* 精选卡片 */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+  overflow:hidden;display:flex;flex-direction:column;transition:.18s;
+}
+.card:hover{border-color:#38495c;transform:translateY(-2px);box-shadow:var(--shadow)}
+.card-thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0b1118}
+.card-thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.card-thumb .tag{
+  position:absolute;left:9px;top:9px;font-size:11px;padding:2px 8px;border-radius:5px;
+  background:rgba(6,20,12,.82);color:var(--accent);border:1px solid rgba(61,220,132,.4);
+  backdrop-filter:blur(4px);font-weight:600;
+}
+.card-body{padding:13px 14px 14px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:15px;font-weight:700;margin-bottom:7px;line-height:1.45}
+.card-body h3 a:hover{color:var(--accent)}
+.card-body p{font-size:12.8px;color:var(--text-mute);line-height:1.7;margin-bottom:11px;flex:1}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.card-tags span{font-size:11px;color:var(--text-dim);background:var(--panel-2);padding:2px 7px;border-radius:4px}
+.card-meta{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--text-mute);font-family:ui-monospace,monospace;border-top:1px solid var(--line-soft);padding-top:9px}
+.card-meta .score{color:var(--accent-3);font-weight:700}
+
+/* 最新动态 */
+.update-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.update-list li{display:flex;gap:14px;align-items:baseline;padding:11px 16px;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.update-list li:last-child{border-bottom:0}
+.update-list time{flex:none;width:74px;font-family:ui-monospace,monospace;font-size:12px;color:var(--text-mute)}
+.update-list .ut{flex:none;font-size:11px;color:var(--accent-2);border:1px solid rgba(74,168,255,.35);padding:0 7px;border-radius:4px;line-height:1.6}
+.update-list .un{font-weight:600;color:var(--text)}
+.update-list .un:hover{color:var(--accent)}
+.update-list .ud{color:var(--text-mute);font-size:12.8px}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat-card{
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);
+  padding:14px;transition:.16s;display:block;
+}
+.cat-card:hover{border-color:var(--accent);background:var(--panel-2)}
+.cat-card .cn{font-size:14.5px;font-weight:700;margin-bottom:4px}
+.cat-card .cd{font-size:12px;color:var(--text-mute);line-height:1.6}
+.cat-card .cc{font-size:11px;color:var(--accent-2);margin-top:7px;font-family:ui-monospace,monospace}
+
+/* 深度解析 */
+.article{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+  padding:26px 30px;font-size:14.8px;color:#c3ced9;line-height:1.95;
+}
+.article h3{font-size:16.5px;color:var(--text);margin:26px 0 10px;padding-left:12px;border-left:3px solid var(--accent);line-height:1.4}
+.article h3:first-child{margin-top:0}
+.article p{margin-bottom:12px}
+.article strong{color:#e9f2fa;font-weight:600}
+.article ul{margin:6px 0 14px}
+.article li{margin-bottom:7px}
+.article .quote{
+  border-left:3px solid var(--accent-2);background:rgba(74,168,255,.06);
+  padding:12px 16px;border-radius:0 8px 8px 0;color:var(--text-dim);font-size:13.8px;margin:14px 0;
+}
+
+/* 体验指南步骤 */
+.steps{display:grid;gap:12px;counter-reset:step}
+.step{
+  display:flex;gap:16px;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--panel);padding:16px 18px;
+}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  flex:none;font-family:ui-monospace,monospace;font-size:20px;font-weight:700;
+  color:var(--accent);width:38px;line-height:1.3;
+}
+.step h4{font-size:14.5px;margin-bottom:5px;color:var(--text)}
+.step p{font-size:13.2px;color:var(--text-mute);margin:0;line-height:1.75}
+
+/* FAQ */
+.faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.faq details{border-bottom:1px solid var(--line-soft)}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  cursor:pointer;padding:14px 18px;font-size:14.2px;font-weight:600;color:var(--text);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";flex:none;font-size:18px;color:var(--accent);font-weight:400;line-height:1;
+  transition:.2s;
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open] summary{color:var(--accent)}
+.faq .ans{padding:0 18px 16px;font-size:13.4px;color:var(--text-dim);line-height:1.85}
+
+/* 评论 */
+.comments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.comment{
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);
+  padding:13px 15px;font-size:13.2px;
+}
+.comment .cm-head{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.avatar{
+  width:26px;height:26px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#0b1118;
+}
+.comment .cm-name{font-size:12.8px;font-weight:600;color:var(--text)}
+.comment .cm-time{font-size:11px;color:var(--text-mute);margin-left:auto;font-family:ui-monospace,monospace}
+.comment p{margin:0;color:var(--text-dim);line-height:1.75}
+.comment p b{color:var(--accent-2);font-weight:600}
+
+/* 资讯 */
+.news-list{display:grid;gap:12px}
+.news-item{
+  display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);
+  padding:12px;transition:.16s;
+}
+.news-item:hover{border-color:#38495c}
+.news-item img{width:150px;height:100px;object-fit:cover;border-radius:6px}
+.news-item h4{font-size:14.5px;margin-bottom:5px}
+.news-item h4 a:hover{color:var(--accent)}
+.news-item .nd{font-size:12.8px;color:var(--text-mute);line-height:1.7;margin:0 0 6px}
+.news-item time{font-size:11.5px;color:var(--accent-2);font-family:ui-monospace,monospace}
+
+/* 相关推荐标签 */
+.rel-tags{display:flex;flex-wrap:wrap;gap:9px}
+.rel-tags a{
+  font-size:13px;padding:6px 14px;border-radius:16px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text-dim);transition:.16s;
+}
+.rel-tags a:hover{border-color:var(--accent);color:var(--accent);background:rgba(61,220,132,.07)}
+
+/* 榜单 */
+.rank-table{width:100%;border-collapse:collapse;font-size:13.2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.rank-table th{text-align:left;font-size:11.5px;color:var(--text-mute);font-weight:600;letter-spacing:.5px;padding:10px 14px;background:var(--panel-2);border-bottom:1px solid var(--line)}
+.rank-table td{padding:10px 14px;border-bottom:1px solid var(--line-soft);color:var(--text-dim)}
+.rank-table tr:last-child td{border-bottom:0}
+.rank-table .rt-name{color:var(--text);font-weight:600}
+.rank-table .rt-name:hover{color:var(--accent)}
+.rank-table .rt-r{font-family:ui-monospace,monospace;color:var(--accent-3);text-align:right}
+.rank-table .rt-idx{font-family:ui-monospace,monospace;color:var(--text-mute);width:36px}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:24px;margin:0}
+.timeline::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.timeline li{list-style:none;position:relative;margin-bottom:16px;font-size:13.3px}
+.timeline li::before{
+  content:"";position:absolute;left:-24px;top:6px;width:10px;height:10px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent);
+}
+.timeline time{display:block;font-size:11.5px;color:var(--accent-2);font-family:ui-monospace,monospace;margin-bottom:2px}
+.timeline b{color:var(--text)}
+.timeline span{color:var(--text-mute)}
+
+/* ============ 页尾 ============ */
+.site-foot{
+  border-top:1px solid var(--line);background:var(--bg-soft);
+  padding:40px 0 26px;font-size:13px;color:var(--text-mute);
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:30px}
+.foot-brand .brand{margin-bottom:12px}
+.foot-brand p{font-size:12.8px;line-height:1.8;max-width:320px;margin-bottom:0}
+.foot-col h4{font-size:12px;color:var(--text);letter-spacing:1px;margin-bottom:12px;font-weight:700}
+.foot-col ul{list-style:none;margin:0;padding:0}
+.foot-col li{margin-bottom:7px}
+.foot-col a{font-size:12.8px;color:var(--text-mute)}
+.foot-col a:hover{color:var(--accent)}
+.foot-bottom{
+  border-top:1px solid var(--line);padding-top:18px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12px;color:var(--text-mute);
+}
+.foot-bottom .disc{max-width:640px;line-height:1.7}
+
+/* 搜索空结果 */
+.empty-result{
+  display:none;border:1px dashed var(--line);border-radius:var(--radius);
+  padding:18px;text-align:center;color:var(--text-mute);font-size:13.5px;margin-bottom:20px;
+}
+body.searching .empty-result.show{display:block}
+
+/* ============ 响应式 ============ */
+@media (max-width:1180px){
+  .layout{grid-template-columns:170px minmax(0,1fr);gap:24px}
+  .col-right{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .col-right .side-card{margin-bottom:0}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1024px){
+  .nav-main{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:30px;padding-top:38px;padding-bottom:38px}
+  .hero-visual{order:2}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .col-left{order:1}
+  .col-left .sticky-inner{position:static}
+  .chan-list{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;flex-wrap:nowrap}
+  .chan-list li{margin:0;flex:none}
+  .chan-list a{border:1px solid var(--line);border-left:1px solid var(--line);border-radius:16px;padding:5px 13px}
+  .chan-list a.active{border-color:var(--accent)}
+  .col-right{grid-template-columns:1fr 1fr}
+  .comments{grid-template-columns:1fr}
+}
+@media (max-width:740px){
+  body{font-size:14.5px}
+  .wrap{padding:0 14px}
+  .search-box{display:none}
+  .head-actions .btn{padding:0 12px;height:32px;font-size:12.5px}
+  .hero h1{font-size:28px}
+  .hero-stats{gap:18px;flex-wrap:wrap}
+  .card-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .article{padding:20px 18px;font-size:14.2px}
+  .news-item{grid-template-columns:1fr}
+  .news-item img{width:100%;height:150px}
+  .update-list li{flex-wrap:wrap;gap:6px 10px}
+  .update-list time{width:auto}
+  .notice-list{gap:20px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:22px}
+  .col-right{grid-template-columns:1fr}
+  .rank-table{font-size:12.4px}
+  .rank-table th,.rank-table td{padding:8px 9px}
+}
+@media (max-width:420px){
+  .cat-grid{grid-template-columns:1fr}
+  .brand-text{font-size:15px}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- ============ 吸顶公告条 ============ -->
+<div class="notice-bar">
+  <div class="wrap">
+    <span class="notice-tag">更新</span>
+    <div class="notice-list">
+      <span>今天 09:30 新增 <b>《Frida 17 脚本注入实录》</b>逆向实操笔记</span>
+      <span>11 月 24 日 解封 <b>安卓 14 脱壳取证流程</b>完整档案</span>
+      <span>本周新增 <b>26 条</b>工具条目与 <b>9 篇</b>注册机分析</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 页头 ============ -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/#top" aria-label="大牛破解论坛官网首页">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3ddc84"/>
+            <stop offset="1" stop-color="#4aa8ff"/>
+          </linearGradient>
+        </defs>
+        <path d="M20 2 36 11v18L20 38 4 29V11z" fill="none" stroke="url(#lg1)" stroke-width="2.2"/>
+        <path d="M14 16l-5 4 5 4M26 16l5 4-5 4M22 13l-4 14" fill="none" stroke="url(#lg1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text">大牛破解论坛官网<small>NIU CRACK LAB</small></span>
+    </a>
+    <nav class="nav-main" aria-label="主导航">
+      <a href="/#channels">频道</a>
+      <a href="/#featured">精选</a>
+      <a href="/#updates">动态</a>
+      <a href="/#categories">分类</a>
+      <a href="/#deepdive">深度</a>
+      <a href="/#guide">指南</a>
+      <a href="/#faq">问答</a>
+      <a href="/#comments">评论</a>
+      <a href="/#rank">榜单</a>
+    </nav>
+    <div class="head-actions">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="siteSearch" type="search" placeholder="搜索条目 / 工具 / 类型" aria-label="站内搜索">
+      </div>
+      <a class="btn btn-primary" href="/#updates">今日更新</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 首屏 ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="hero-eyebrow"><span class="dot"></span>逆向工程 · 安卓脱壳 · 安全研究社区</span>
+      <h1>大牛破解论坛官网</h1>
+      <p class="hero-sub">一个聚焦<strong>逆向分析、安卓脱壳、抓包调试与注册机拆解</strong>的技术内容社区，收录工具条目、实操笔记与取证档案，适合从入门到进阶的逆向学习者。</p>
+      <div class="hero-tags">
+        <span>Frida 动态注入</span>
+        <span>Xposed 模块开发</span>
+        <span>APK 静态反编译</span>
+        <span>JADX 反混淆</span>
+        <span>IDA Pro 伪代码还原</span>
+        <span>Charles 证书抓包</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/#featured">浏览精选条目</a>
+        <a class="btn" href="/#guide">查看入门路径</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>1,842</b><span>工具与档案条目</span></div>
+        <div><b>317</b><span>实操笔记</span></div>
+        <div><b>26</b><span>本周新增</span></div>
+        <div><b>2026-11-25</b><span>最近同步</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="scan-line"></div>
+      <div class="term-bar"><i></i><i></i><i></i></div>
+      <div class="term-body">
+        <div><span class="c"># 会话初始化 · 本地取证沙箱</span></div>
+        <div><span class="k">$</span> frida -U -f com.demo.app --no-pause</div>
+        <div><span class="ok">[+]</span> spawn attached · pid 1024</div>
+        <div><span class="k">$</span> jadx --deobf --show-bad-code target.apk</div>
+        <div><span class="w">[!]</span> 发现 3 处字符串加密 stub</div>
+        <div><span class="k">$</span> objdump -d libnative.so | head</div>
+        <div><span class="ok">[ok]</span> native 校验点定位完成</div>
+        <div><span class="c"># 注册机算法: SM4 + 时间戳盐</span></div>
+        <div><span class="k">$</span> mitmproxy -p 8080 --set ssl_insecure</div>
+        <div><span class="ok">[+]</span> 证书固定绕过脚本已加载</div>
+        <div><span class="c"># 存档: /cases/2026-11/niu-1109</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 三栏主体 ============ -->
+<div class="wrap">
+  <div class="layout">
+
+    <!-- 左：频道索引 -->
+    <aside class="col-left" id="channels">
+      <div class="sticky-inner">
+        <div class="side-title">频道索引</div>
+        <ul class="chan-list">
+          <li><a href="/#featured" class="active">逆向工程 <span class="num">412</span></a></li>
+          <li><a href="/#categories">安卓脱壳 <span class="num">286</span></a></li>
+          <li><a href="/#categories">抓包调试 <span class="num">203</span></a></li>
+          <li><a href="/#categories">注册机分析 <span class="num">158</span></a></li>
+          <li><a href="/#categories">静态反编译 <span class="num">174</span></a></li>
+          <li><a href="/#categories">动态注入 <span class="num">142</span></a></li>
+          <li><a href="/#categories">安全研究 <span class="num">129</span></a></li>
+          <li><a href="/#categories">取证与加固 <span class="num">96</span></a></li>
+          <li><a href="/#updates">工具更新 <span class="num">88</span></a></li>
+          <li><a href="/#deepdive">方法论 <span class="num">64</span></a></li>
+        </ul>
+        <div class="side-card" style="margin-top:16px">
+          <h3>新手推荐入口</h3>
+          <p class="side-note">从 JADX 反编译 + Frida Hook 两件基础工具入手，配合一份完整的 APK 结构拆解笔记，可覆盖多数入门场景。</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 中：主内容 -->
+    <main class="col-main">
+
+      <!-- 概览 -->
+      <section class="section" id="overview">
+        <div class="sec-head">
+          <div>
+            <h2>领域概览</h2>
+            <div class="sec-desc">这个方向在做什么，当前有哪些值得关注的具体内容</div>
+          </div>
+        </div>
+        <div class="overview">
+          <p>大牛破解论坛官网所覆盖的内容，本质上是<strong>软件逆向与安全研究</strong>这条技术线上的实操记录集合。它大致分为几个方向：<strong>静态反编译</strong>（用 JADX、Ghidra、IDA Pro 还原 Java 与 native 层逻辑）、<strong>动态注入</strong>（Frida、Xposed、LSPosed 在运行时改写方法返回值）、<strong>安卓脱壳</strong>（针对整体加固、抽取壳、VMP 壳的 dump 与重建）、<strong>抓包与协议分析</strong>（Charles、mitmproxy 配合证书固定绕过）、以及<strong>注册机与授权算法拆解</strong>（序列号生成规律、特征码校验、时间戳盐值）。</p>
+          <p>当前这批条目里，值得优先关注的是 <strong>Frida 17 的脚本注入实录</strong>、<strong>安卓 14 抽取壳的 dump 重建流程</strong>、<strong>SM4 加盐注册机还原</strong>，以及<strong>证书固定绕过的三种主流写法对照</strong>。它们分别对应动态注入、脱壳、算法分析和协议层四个高频问题，也是社区讨论最集中的位置。</p>
+          <p>与泛安全资讯不同，这里的条目更强调<strong>可复现</strong>：一条档案通常包含目标环境版本、工具链组合、关键断点位置与失败回退方案。对刚接触逆向的人来说，先建立工具链认知比直接啃壳更重要；对已有经验者，条目中的环境差异说明往往比结论本身更有价值。</p>
+        </div>
+      </section>
+
+      <!-- 精选内容 -->
+      <section class="section" id="featured">
+        <div class="sec-head">
+          <div>
+            <h2>精选条目</h2>
+            <div class="sec-desc">9 个近期讨论度高、可复现性强的具体条目</div>
+          </div>
+          <a class="sec-more" href="/#updates">查看全部 →</a>
+        </div>
+        <div class="card-grid" id="featuredGrid">
+
+          <article class="card">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/frida17-inject08/400/300" width="400" height="300" loading="lazy" alt="Frida 17 脚本注入实录封面">
+              <span class="tag">动态注入</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="/#featured">Frida 17 脚本注入实录</a></h3>
+              <p>以 Android 14 真机为例，完整记录 attach 模式与 spawn 模式的差异、脚本加载失败的三种典型报错，以及 native 层 hook 的偏移定位方法。</p>
+              <div class="card-tags"><span>Frida</span><span>Hook</span><span>Android 14</span></div>
+              <div class="card-meta"><span>今天 09:30 更新</span><span class="score">9.6</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/andro14-dump05/400/300" width="400" height="300" loading="lazy" alt="安卓 14 抽取壳 dump 重建档案封面">
+              <span class="tag">安卓脱壳</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="/#featured">安卓 14 抽取壳 dump 重建</a></h3>
+              <p>针对抽取型加固，讲清内存中 dex 定位、指令修复与重打包校验点，附带一份失败后回退到 FART 方案的对照说明。</p>
+              <div class="card-tags"><span>脱壳</span><span>dex 修复</span><span>内存 dump</span></div>
+              <div class="card-meta"><span>11 月 24 日解封</span><span class="score">9.4</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/sm4-keygen12/400/300" width="400" height="300" loading="lazy" alt="SM4 加盐注册机算法还原封面">
+              <span class="tag">注册机分析</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="/#featured">SM4 加盐注册机算法还原</a></h3>
+              <p>从一段 32 位序列号倒推国密 SM4 分组加密流程，拆解时间戳盐值与机器码绑定的两条校验分支，给出可验证的推导步骤。</p>
+              <div class="card-tags"><span>SM4</span><span>序列号</span><span>算法推导</span></div>
+              <div class="card-meta"><span>11 月 22 日</span><span class="score">9.2</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/sslpinning-charles03/400/300" width="400" height="300" loading="lazy" alt="证书固定绕过三种写法对照封面">
+              <span class="tag">抓包调试</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="/#featured">证书固定绕过三种写法对照</a></h3>
+              <p>对比 Xposed 模块、Frida 脚本与系统证书注入三种路径对 OkHttp 与 Cronet 的兼容表现，说明各自适用的加固强度区间。</p>
+              <div class="card-tags"><span>SSL Pinning</span><span>mitmproxy</span><span>OkHttp</span></div>
+              <div class="card-meta"><span>11 月 21 日</span><span class="score">9.0</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/jadx-deobf21/400/300" width="400" height="300" loading="lazy" alt="JADX 反混淆参数调优笔记封面">
+              <span class="tag">静态反编译</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="/#featured">JADX 反混淆参数调优笔记</a></h3>
+              <p>整理 JADX 在处理字符串加密与类名混淆时的关键参数组合，配合一份实际工程的前后反编译结果对比。</p>
+              <div class="card-tags"><span>JADX</span><span>反混淆</span><span>APK 分析</span></div>
+              <div class="card-meta"><span>11 月 19 日</span><span class="score">8.8</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/ghidra-native17/400/300" width="400" height="300" loading="lazy" alt="Ghidra 还原 native 校验逻辑封面">
+              <span class="tag">逆向工程</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="/#featured">Ghidra 还原 native 校验逻辑</a></h3>
+              <p>针对 arm64 的 so 文件，演示从函数符号恢复、伪代码修正到关键分支标注的完整过程，重点讲清调用约定识别。</p>
+              <div class="card-tags"><span>Ghidra</span><span>arm64</span><span>so 分析</span></div>
+              <div class="card-meta"><span>11 月 17 日</span><span class="score">8.9</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/lsposed-module09/400/300" width="400" height="300" loading="lazy" alt="LSPosed 模块开发入门档案封面">
+              <span class="tag">动态注入</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="/#featured">LSPosed 模块开发入门档案</a></h3>
+              <p>从工程骨架搭建到 XposedBridge 方法替换，给出一个最小可运行模块的完整结构与调试日志读取方式。</p>
+              <div class="card-tags"><span>LSPosed</span><span>Xposed</span><span>模块开发</span></div>
+              <div class="card-meta"><span>11 月 15 日</span><span class="score">8.6</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/vmp-shell33/400/300" width="400" height="300" loading="lazy" alt="VMP 壳指令分派识别方法封面">
+              <span class="tag">安卓脱壳</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="/#featured">VMP 壳指令分派识别方法</a></h3>
+              <p>讲解如何通过分派器特征定位虚拟机入口，以及在 IDA 中建立解释循环标注的实用技巧，附失败案例复盘。</p>
+              <div class="card-tags"><span>VMP</span><span>IDA Pro</span><span>指令分派</span></div>
+              <div class="card-meta"><span>11 月 13 日</span><span class="score">8.7</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/forensic-chain07/400/300" width="400" height="300" loading="lazy" alt="移动取证证据链整理规范封面">
+              <span class="tag">取证与加固</span>
+            </div>
+            <div class="card-body">
+              <h3><a href="/#featured">移动取证证据链整理规范</a></h3>
+              <p>讲清设备镜像、哈希校验、时间戳记录三个环节的记录格式要求，适合需要输出可复核报告的研究场景。</p>
+              <div class="card-tags"><span>取证</span><span>哈希校验</span><span>报告规范</span></div>
+              <div class="card-meta"><span>11 月 11 日</span><span class="score">8.5</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 最新动态 -->
+      <section class="section" id="updates">
+        <div class="sec-head">
+          <div>
+            <h2>最新更新与动态</h2>
+            <div class="sec-desc">条目上线、档案解封、规则调整与直播预告</div>
+          </div>
+        </div>
+        <ul class="update-list">
+          <li><time>今天 09:30</time><span class="ut">新增</span><a class="un" href="/#featured">Frida 17 脚本注入实录</a><span class="ud">补充 native hook 偏移定位章节</span></li>
+          <li><time>今天 08:10</time><span class="ut">榜单</span><a class="un" href="/#rank">逆向工具周榜</a><span class="ud">JADX 1.5.1 回升至第二位</span></li>
+          <li><time>昨天 21:10</time><span class="ut">解封</span><a class="un" href="/#featured">安卓 14 抽取壳 dump 重建</a><span class="ud">完整档案开放，含失败回退方案</span></li>
+          <li><time>昨天 18:40</time><span class="ut">直播</span><a class="un" href="/#guide">脱壳实战答疑</a><span class="ud">11 月 26 日 20:00 开播，主讲抽取壳修复</span></li>
+          <li><time>11 月 23 日</time><span class="ut">规则</span><a class="un" href="/#faq">条目提交规范更新</a><span class="ud">实操笔记需附环境版本与失败记录</span></li>
+          <li><time>11 月 22 日</time><span class="ut">新增</span><a class="un" href="/#featured">SM4 加盐注册机算法还原</a><span class="ud">补充机器码绑定分支推导</span></li>
+          <li><time>11 月 21 日</time><span class="ut">新增</span><a class="un" href="/#featured">证书固定绕过三种写法对照</a><span class="ud">新增 Cronet 兼容性数据</span></li>
+          <li><time>11 月 19 日</time><span class="ut">更新</span><a class="un" href="/#featured">JADX 反混淆参数调优笔记</a><span class="ud">加入字符串解密前后对照表</span></li>
+          <li><time>11 月 17 日</time><span class="ut">新增</span><a class="un" href="/#featured">Ghidra 还原 native 校验逻辑</a><span class="ud">附 arm64 调用约定速查</span></li>
+          <li><time>11 月 15 日</time><span class="ut">新增</span><a class="un" href="/#featured">LSPosed 模块开发入门档案</a><span class="ud">含最小可运行模块工程结构</span></li>
+          <li><time>11 月 13 日</time><span class="ut">新增</span><a class="un" href="/#featured">VMP 壳指令分派识别方法</a><span class="ud">附一次失败案例分析</span></li>
+          <li><time>11 月 11 日</time><span class="ut">新增</span><a class="un" href="/#featured">移动取证证据链整理规范</a><span class="ud">给出哈希校验记录模板</span></li>
+        </ul>
+      </section>
+
+      <!-- 分类入口 -->
+      <section class="section" id="categories">
+        <div class="sec-head">
+          <div>
+            <h2>分类入口</h2>
+            <div class="sec-desc">按技术方向定位具体条目</div>
+          </div>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-card" href="/#featured">
+            <div class="cn">逆向工程</div>
+            <div class="cd">静态反编译、伪代码还原、算法推导</div>
+            <div class="cc">412 条</div>
+          </a>
+          <a class="cat-card" href="/#featured">
+            <div class="cn">安卓脱壳</div>
+            <div class="cd">整体加固、抽取壳、VMP 壳处理</div>
+            <div class="cc">286 条</div>
+          </a>
+          <a class="cat-card" href="/#featured">
+            <div class="cn">抓包调试</div>
+            <div class="cd">证书固定绕过、协议还原、接口分析</div>
+            <div class="cc">203 条</div>
+          </a>
+          <a class="cat-card" href="/#featured">
+            <div class="cn">注册机分析</div>
+            <div class="cd">序列号生成、特征码校验、盐值推导</div>
+            <div class="cc">158 条</div>
+          </a>
+          <a class="cat-card" href="/#featured">
+            <div class="cn">静态反编译</div>
+            <div class="cd">JADX、Ghidra、IDA Pro 工具链</div>
+            <div class="cc">174 条</div>
+          </a>
+          <a class="cat-card" href="/#featured">
+            <div class="cn">动态注入</div>
+            <div class="cd">Frida 脚本、Xposed 与 LSPosed 模块</div>
+            <div class="cc">142 条</div>
+          </a>
+          <a class="cat-card" href="/#featured">
+            <div class="cn">安全研究</div>
+            <div class="cd">漏洞复现、加固对抗思路、防护评估</div>
+            <div class="cc">129 条</div>
+          </a>
+          <a class="cat-card" href="/#featured">
+            <div class="cn">取证与加固</div>
+            <div class="cd">设备镜像、证据链、加固强度测试</div>
+            <div class="cc">96 条</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 深度解析 -->
+      <section class="section" id="deepdive">
+        <div class="sec-head">
+          <div>
+            <h2>深度解析：壳的类型差异与拆解顺序</h2>
+            <div class="sec-desc">从加固方式到工具选择的具体判断</div>
+          </div>
+        </div>
+        <div class="article">
+          <h3>先分清壳的三种基本形态</h3>
+          <p>讨论脱壳之前，必须先确认目标属于哪一类加固，因为三类壳的处理路径差异很大。第一类是<strong>整体加固</strong>：dex 被整体加密后由壳的 Application 在启动时解密并加载，特征是原始 classes.dex 内容不可直接读取。第二类是<strong>抽取壳</strong>：dex 头部与方法体被抽取到 native 层，运行时再回填，表现为反编译工具能看到类结构但方法体为空或异常。第三类是<strong>VMP 壳</strong>：核心逻辑被翻译为自定义字节码，由解释器循环执行，静态分析几乎失效。</p>
+          <p>判断方式很直接：用 JADX 打开原始 APK，若类结构完整但方法体缺失，基本是抽取壳；若连类结构都异常，先看 Application 入口是否被替换；若 native 层存在明显的解释循环与分派表，则考虑 VMP。这个判断决定了后续是走 dump 重建、指令回填，还是动态跟踪。</p>
+
+          <h3>抽取壳的 dump 与重建要点</h3>
+          <p>抽取壳的核心难点不在 dump 本身，而在<strong>修复</strong>。内存中拿到的 dex 往往方法体已被回填但头部校验信息不完整，直接重打包会触发校验失败。常见做法分三步：</p>
+          <ul>
+            <li>在方法回填完成的时机点 dump，通常在壳的入口方法返回之后，过早会拿到空方法体。</li>
+            <li>修复 dex 头部的方法偏移与校验和，可用 dexdump 交叉验证方法体长度是否合理。</li>
+            <li>处理多 dex 与动态加载场景，注意 dex 可能被拆成多个文件分别回填。</li>
+          </ul>
+          <p>如果 dump 后仍大量方法体为空，说明时机点选错或壳采用了延迟回填，此时需要结合 Frida 在目标方法首次调用前后插入断点，观察内存变化。</p>
+
+          <h3>VMP 壳的现实处理策略</h3>
+          <p>VMP 壳不适合用传统脱壳思路硬解。更现实的路径是先定位<strong>解释器分派器</strong>，再对关键分支做动态跟踪。具体做法包括：在 IDA 中查找大块的 switch 跳转结构或函数指针表，标注分派入口；用 Frida 在分派函数上挂 hook，记录每次执行的字节码偏移；对高频出现的字节码序列做模式归纳。</p>
+          <div class="quote">经验上，VMP 壳的分析重点应放在"哪些逻辑值得还原"而不是"全部还原"。多数场景只需还原校验分支与关键参数生成，完整反编译的投入产出比很低。</div>
+
+          <h3>工具链组合的实际取舍</h3>
+          <p>工具选择取决于目标层次。Java 层优先 JADX，它的反混淆与搜索体验在同类工具中最顺手；native 层在 arm64 上，Ghidra 的伪代码质量已经接近 IDA，但符号恢复能力略弱；需要精细控制调试时 IDA Pro 仍不可替代。动态侧，Frida 的脚本灵活性高于 Xposed，但 Xposed 模块在长期驻留与稳定性上更好。</p>
+          <ul>
+            <li><strong>纯 Java 逻辑</strong>：JADX + Frida hook 即可覆盖多数场景。</li>
+            <li><strong>含 native 校验</strong>：IDA Pro 或 Ghidra 定位 + Frida 运行时验证。</li>
+            <li><strong>强加固目标</strong>：先做壳类型判断，再决定是否投入脱壳，避免无效工作。</li>
+          </ul>
+
+          <h3>注册机分析的通用切入点</h3>
+          <p>注册机类目标的分析通常从输入输出关系入手：准备一组已知有效的序列号与机器码，观察修改单个字符后校验结果的变化。若结果呈块状变化，多为分组加密；若逐位变化，可能是简单哈希或校验位设计。国密 SM4 与 AES 在序列号长度上常有固定特征，32 位十六进制输出往往对应 16 字节分组。找到加密入口后，盐值来源通常藏在机器码拼接或时间戳字段里，这是最容易遗漏的一环。</p>
+        </div>
+      </section>
+
+      <!-- 体验指南 -->
+      <section class="section" id="guide">
+        <div class="sec-head">
+          <div>
+            <h2>入门与进阶路径</h2>
+            <div class="sec-desc">按什么顺序投入时间，如何判断一个条目值不值得跟</div>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div>
+              <h4>第一步：建立工具链认知</h4>
+              <p>先用 JADX 完整走一遍 APK 结构拆解，理解 dex、resources、so 的分布。这一步不需要碰加固目标，目的是熟悉反编译结果的阅读方式。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h4>第二步：掌握一种动态注入方式</h4>
+              <p>Frida 脚本是最快见效的入口。重点不是背 API，而是理解 attach 与 spawn 的时机差异，以及 hook 点选在方法入口还是返回值处。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h4>第三步：判断目标壳类型再动手</h4>
+              <p>遇到加固目标，先花十分钟判断是整体加固、抽取壳还是 VMP。这个判断能避免大量无效的脱壳尝试，是效率分水岭。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h4>第四步：选择可复现的条目跟做</h4>
+              <p>判断一个条目是否值得投入，看三点：是否标注了环境版本、是否记录了失败路径、是否有可验证的中间结果。三者齐备的条目复现成功率明显更高。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h4>第五步：进入算法与协议层</h4>
+              <p>注册机分析与抓包协议还原适合在掌握前两步之后进行。此阶段更依赖对照实验，建议每次只改一个变量，保留完整记录。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="sec-head">
+          <div>
+            <h2>常见问题</h2>
+            <div class="sec-desc">围绕具体类型与实操判断的问答</div>
+          </div>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>抽取壳 dump 出来的 dex 方法体为空，是什么原因？</summary>
+            <div class="ans">最常见原因是 dump 时机过早。抽取壳会在方法首次调用前后回填方法体，若在壳入口返回时立即 dump，很多方法尚未被回填。建议在目标方法首次执行后设置断点再 dump，或改用 FART 一类主动调用方案触发全量回填。另一个可能是目标采用分 dex 延迟加载，需要按加载顺序逐个 dump。</div>
+          </details>
+          <details>
+            <summary>Frida 和 Xposed 在证书固定绕过上有什么区别？</summary>
+            <div class="ans">Frida 脚本更灵活，可针对 OkHttp、Cronet 等不同网络栈写不同的 hook 逻辑，调试反馈快；Xposed 模块胜在长期驻留稳定，适合反复测试同一目标。对采用多网络栈的 App，Frida 的适配成本更低；对需要持续观察的场景，Xposed 更省事。两者在系统证书注入之外都属于运行时方案，遇到 native 层校验时都需额外处理。</div>
+          </details>
+          <details>
+            <summary>第一次接触逆向，从哪个条目开始看比较好？</summary>
+            <div class="ans">建议从「JADX 反混淆参数调优笔记」入手，它不涉及加固，能快速建立对反编译结果的阅读习惯。之后再看「Frida 17 脚本注入实录」，理解运行时改写的基本流程。这两个方向覆盖了绝大多数入门场景，再进入脱壳类内容会更顺。</div>
+          </details>
+          <details>
+            <summary>VMP 壳能不能完整还原？</summary>
+            <div class="ans">完整还原的成本极高，通常不现实。更合理的做法是定位解释器分派器，对关键校验分支做动态跟踪，只还原必要逻辑。判断标准是：还原出的逻辑能否支撑你完成验证或分析目标，而不是追求全量反编译。多数实际案例中，还原 10% 到 20% 的关键路径就足够。</div>
+          </details>
+          <details>
+            <summary>注册机分析里，怎么判断用的是分组加密还是哈希？</summary>
+            <div class="ans">看输入输出关系。修改单个字符后若整块输出变化，多为分组加密，常见的是 AES 或 SM4；若只有局部变化，可能是哈希加校验位设计。另一个线索是输出长度：32 位十六进制通常对应 16 字节分组，64 位对应 32 字节。确定加密类型后，再去找盐值来源，多数藏在机器码拼接或时间戳字段。</div>
+          </details>
+          <details>
+            <summary>逆向类条目一般多久更新一次？</summary>
+            <div class="ans">工具类条目随版本发布更新，通常一到两周一次；实操笔记类条目在环境变化或读者反馈复现失败时补充，频率不固定。社区会在每周榜单中标注当周有实质性修改的条目，可按这个信号决定是否重新阅读。</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 用户评论 -->
+      <section class="section" id="comments">
+        <div class="sec-head">
+          <div>
+            <h2>社区评论</h2>
+            <div class="sec-desc">16 条围绕具体条目的讨论</div>
+          </div>
+        </div>
+        <div class="comments">
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#3ddc84">林</span><span class="cm-name">林深见鹿</span><time class="cm-time">今天 10:12</time></div><p>按 <b>Frida 17 脚本注入实录</b> 的偏移定位方法试了一遍，Android 14 上确实能稳定 attach，之前一直卡在 spawn 模式超时。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#4aa8ff">码</span><span class="cm-name">码上有光</span><time class="cm-time">今天 09:48</time></div><p>抽取壳那篇的失败回退方案很实用，dump 出来方法体为空的问题终于有解释，原来真是时机点选早了。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#ffb547">逆</span><span class="cm-name">逆向小张</span><time class="cm-time">昨天 22:30</time></div><p>SM4 那篇推导过程清楚，但机器码绑定那段我这边复现时盐值位置不太一样，可能和版本有关，建议标注一下目标版本。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#ff6b6b">夜</span><span class="cm-name">夜航船</span><time class="cm-time">昨天 20:05</time></div><p>证书固定三种写法对照写得挺细，Cronet 那部分数据挺少见的，之前踩过坑。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#3ddc84">安</span><span class="cm-name">安卓老李</span><time class="cm-time">昨天 18:22</time></div><p>JADX 参数调优那篇帮我省了不少时间，反混淆后的可读性提升明显，就是有些字符串解密还是得手动跟。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#4aa8ff">G</span><span class="cm-name">Ghidra用户</span><time class="cm-time">11 月 24 日</time></div><p>Ghidra 还原 native 校验那篇讲调用约定识别讲得不错，arm64 的参数寄存器容易搞混，速查表很受用。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#ffb547">模</span><span class="cm-name">模块开发阿丙</span><time class="cm-time">11 月 24 日</time></div><p>LSPosed 入门档案的工程结构可以直接拿来改，省了搭骨架的时间。日志读取那段建议再补一下不同版本差异。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#ff6b6b">V</span><span class="cm-name">VMP观察者</span><time class="cm-time">11 月 23 日</time></div><p>VMP 那篇讲分派器定位的思路对，但实际遇到的壳分派结构更复杂，希望后续能补一个更完整的案例。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#3ddc84">取</span><span class="cm-name">取证小林</span><time class="cm-time">11 月 23 日</time></div><p>证据链整理规范写得比较严谨，哈希校验记录模板直接用上了，适合需要出报告的场景。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#4aa8ff">初</span><span class="cm-name">初学乍练</span><time class="cm-time">11 月 22 日</time></div><p>作为新手，觉得入门路径那部分比较友好，但脱壳类内容还是看不太懂，可能得先把静态分析练熟。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#ffb547">抓</span><span class="cm-name">抓包不迷路</span><time class="cm-time">11 月 22 日</time></div><p>mitmproxy 配合证书注入的流程写得清楚，不过遇到双向认证的目标还是得另想办法，这点希望补充。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#ff6b6b">代</span><span class="cm-name">代码搬运工</span><time class="cm-time">11 月 21 日</time></div><p>整体内容质量不错，就是部分条目更新节奏偏慢，工具版本变了之后旧笔记要重新对一遍。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#3ddc84">盐</span><span class="cm-name">盐值在哪</span><time class="cm-time">11 月 20 日</time></div><p>注册机分析里判断分组加密还是哈希的方法很实用，我按块状变化这个特征一次就定位到了 SM4。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#4aa8ff">脱</span><span class="cm-name">脱壳练习生</span><time class="cm-time">11 月 19 日</time></div><p>安卓 14 dump 重建那篇的 dex 头部修复步骤讲得细，但重打包校验那块还是卡了很久，希望有更具体的对照。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#ffb547">静</span><span class="cm-name">静态分析控</span><time class="cm-time">11 月 18 日</time></div><p>JADX 和 Ghidra 的组合确实好用，深度解析里工具取舍那节总结得比较到位。</p></div>
+          <div class="comment"><div class="cm-head"><span class="avatar" style="background:#ff6b6b">周</span><span class="cm-name">周末补课</span><time class="cm-time">11 月 17 日</time></div><p>希望多来点完整案例，现在很多条目偏方法说明，实际跟做时还是会遇到环境差异问题。</p></div>
+        </div>
+      </section>
+
+      <!-- 相关资讯 -->
+      <section class="section" id="news">
+        <div class="sec-head">
+          <div>
+            <h2>相关资讯</h2>
+            <div class="sec-desc">近一个月内的具体动态</div>
+          </div>
+        </div>
+        <div class="news-list">
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/news-frida17/600/400" width="600" height="400" loading="lazy" alt="Frida 17 脚本注入实录上线配图">
+            <div>
+              <h4><a href="/#featured">Frida 17 脚本注入实录上线，补充 native hook 偏移定位</a></h4>
+              <p class="nd">新增章节覆盖 Android 14 上的 attach 与 spawn 差异，并给出三类典型报错的排查顺序。</p>
+              <time>2026-11-25</time>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/news-dump14/600/400" width="600" height="400" loading="lazy" alt="安卓 14 抽取壳 dump 重建档案解封配图">
+            <div>
+              <h4><a href="/#featured">安卓 14 抽取壳 dump 重建档案解封</a></h4>
+              <p class="nd">完整公开 dex 定位、指令修复与失败回退流程，附 FART 方案对照说明。</p>
+              <time>2026-11-24</time>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/news-rule/600/400" width="600" height="400" loading="lazy" alt="条目提交规范更新配图">
+            <div>
+              <h4><a href="/#faq">条目提交规范更新：实操笔记需附环境版本与失败记录</a></h4>
+              <p class="nd">新规要求笔记标注目标版本、工具链组合与至少一条失败路径，便于他人复现验证。</p>
+              <time>2026-11-23</time>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/news-sslpinning/600/400" width="600" height="400" loading="lazy" alt="证书固定绕过对照新增 Cronet 数据配图">
+            <div>
+              <h4><a href="/#featured">证书固定绕过对照新增 Cronet 兼容性数据</a></h4>
+              <p class="nd">补齐 OkHttp 之外的第二类网络栈表现，说明不同加固强度下的适配差异。</p>
+              <time>2026-11-21</time>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/news-rank/600/400" width="600" height="400" loading="lazy" alt="逆向工具周榜更新配图">
+            <div>
+              <h4><a href="/#rank">逆向工具周榜更新，JADX 1.5.1 回升至第二位</a></h4>
+              <p class="nd">反混淆改进带来排名上升，Ghidra 与 IDA Pro 位次保持不变，Frida 仍居首位。</p>
+              <time>2026-11-20</time>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://picsum.photos/seed/news-live/600/400" width="600" height="400" loading="lazy" alt="脱壳实战答疑直播预告配图">
+            <div>
+              <h4><a href="/#guide">脱壳实战答疑直播定档 11 月 26 日 20:00</a></h4>
+              <p class="nd">主讲抽取壳修复与 dump 时机选择，现场回答社区提交的复现失败案例。</p>
+              <time>2026-11-19</time>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 相关推荐 -->
+      <section class="section" id="related">
+        <div class="sec-head">
+          <div>
+            <h2>相关推荐</h2>
+            <div class="sec-desc">延伸方向与具体条目索引</div>
+          </div>
+        </div>
+        <div class="rel-tags">
+          <a href="/#featured">Frida Script 编写规范</a>
+          <a href="/#featured">Xposed 方法替换原理</a>
+          <a href="/#featured">APK 签名校验绕过</a>
+          <a href="/#featured">dex 文件结构详解</a>
+          <a href="/#featured">arm64 汇编速查</a>
+          <a href="/#featured">SSL Pinning 实现方式</a>
+          <a href="/#featured">SM4 分组加密流程</a>
+          <a href="/#featured">加固强度评估方法</a>
+        </div>
+      </section>
+
+      <!-- 补充板块：榜单 + 时间线 -->
+      <section class="section" id="rank">
+        <div class="sec-head">
+          <div>
+            <h2>逆向工具周榜</h2>
+            <div class="sec-desc">按本周条目引用与复现成功率综合排序</div>
+          </div>
+        </div>
+        <table class="rank-table">
+          <thead>
+            <tr><th class="rt-idx">#</th><th>工具 / 条目</th><th>类型</th><th style="text-align:right">热度</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rt-idx">01</td><td><a class="rt-name" href="/#featured">Frida 17</a></td><td>动态注入框架</td><td class="rt-r">9,824</td></tr>
+            <tr><td class="rt-idx">02</td><td><a class="rt-name" href="/#featured">JADX 1.5.1</a></td><td>反编译工具</td><td class="rt-r">9,106</td></tr>
+            <tr><td class="rt-idx">03</td><td><a class="rt-name" href="/#featured">IDA Pro 9</a></td><td>反汇编调试</td><td class="rt-r">8,742</td></tr>
+            <tr><td class="rt-idx">04</td><td><a class="rt-name" href="/#featured">Ghidra 11.3</a></td><td>反编译工具</td><td class="rt-r">8,215</td></tr>
+            <tr><td class="rt-idx">05</td><td><a class="rt-name" href="/#featured">LSPosed</a></td><td>模块框架</td><td class="rt-r">7,688</td></tr>
+            <tr><td class="rt-idx">06</td><td><a class="rt-name" href="/#featured">mitmproxy 11</a></td><td>抓包分析</td><td class="rt-r">7,204</td></tr>
+            <tr><td class="rt-idx">07</td><td><a class="rt-name" href="/#featured">FART</a></td><td>脱壳方案</td><td class="rt-r">6,530</td></tr>
+            <tr><td class="rt-idx">08</td><td><a class="rt-name" href="/#featured">dexdump</a></td><td>dex 校验工具</td><td class="rt-r">5,982</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="timeline">
+        <div class="sec-head">
+          <div>
+            <h2>条目时间线</h2>
+            <div class="sec-desc">11 月内主要档案的更新节点</div>
+          </div>
+        </div>
+        <ul class="timeline">
+          <li><time>2026-11-25</time><b>Frida 17 脚本注入实录</b> 补充 native hook 偏移定位 <span>· 动态注入</span></li>
+          <li><time>2026-11-24</time><b>安卓 14 抽取壳 dump 重建</b> 完整档案解封 <span>· 安卓脱壳</span></li>
+          <li><time>2026-11-22</time><b>SM4 加盐注册机算法还原</b> 新增机器码绑定分支 <span>· 注册机分析</span></li>
+          <li><time>2026-11-21</time><b>证书固定绕过三种写法对照</b> 补齐 Cronet 数据 <span>· 抓包调试</span></li>
+          <li><time>2026-11-19</time><b>JADX 反混淆参数调优笔记</b> 加入前后对照表 <span>· 静态反编译</span></li>
+          <li><time>2026-11-17</time><b>Ghidra 还原 native 校验逻辑</b> 附调用约定速查 <span>· 逆向工程</span></li>
+          <li><time>2026-11-13</time><b>VMP 壳指令分派识别方法</b> 附失败案例复盘 <span>· 安卓脱壳</span></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- 右：辅助栏 -->
+    <aside class="col-right">
+      <div class="side-card">
+        <h3>本周热榜</h3>
+        <ol class="hot-list">
+          <li><a href="/#featured">Frida 17 脚本注入实录</a><span class="heat">9.8k</span></li>
+          <li><a href="/#featured">安卓 14 抽取壳 dump 重建</a><span class="heat">8.9k</span></li>
+          <li><a href="/#featured">SM4 加盐注册机算法还原</a><span class="heat">7.6k</span></li>
+          <li><a href="/#featured">证书固定绕过三种写法对照</a><span class="heat">6.8k</span></li>
+          <li><a href="/#featured">JADX 反混淆参数调优笔记</a><span class="heat">6.1k</span></li>
+          <li><a href="/#featured">Ghidra 还原 native 校验逻辑</a><span class="heat">5.4k</span></li>
+          <li><a href="/#featured">VMP 壳指令分派识别方法</a><span class="heat">4.7k</span></li>
+        </ol>
+      </div>
+      <div class="side-card">
+        <h3>即将开播</h3>
+        <p class="side-note"><strong style="color:var(--accent)">11 月 26 日 20:00</strong><br>脱壳实战答疑：抽取壳修复与 dump 时机选择，现场回答社区复现失败案例。</p>
+        <a class="btn" style="width:100%;margin-top:10px" href="/#guide">查看指南</a>
+      </div>
+      <div class="side-card">
+        <h3>活跃标签</h3>
+        <div class="rel-tags" style="gap:6px">
+          <a href="/#featured" style="font-size:11.5px;padding:3px 9px">Frida</a>
+          <a href="/#featured" style="font-size:11.5px;padding:3px 9px">脱壳</a>
+          <a href="/#featured" style="font-size:11.5px;padding:3px 9px">JADX</a>
+          <a href="/#featured" style="font-size:11.5px;padding:3px 9px">IDA Pro</a>
+          <a href="/#featured" style="font-size:11.5px;padding:3px 9px">Ghidra</a>
+          <a href="/#featured" style="font-size:11.5px;padding:3px 9px">SSL Pinning</a>
+          <a href="/#featured" style="font-size:11.5px;padding:3px 9px">SM4</a>
+          <a href="/#featured" style="font-size:11.5px;padding:3px 9px">LSPosed</a>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="empty-result" id="emptyResult">没有找到匹配的条目，试试「Frida」「脱壳」「注册机」等具体词。</div>
+</div>
+
+<!-- ============ 页尾 ============ -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/#top">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 2 36 11v18L20 38 4 29V11z" fill="none" stroke="url(#lg1)" stroke-width="2.2"/>
+            <path d="M14 16l-5 4 5 4M26 16l5 4-5 4M22 13l-4 14" fill="none" stroke="url(#lg1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-text" style="font-size:15px">大牛破解论坛官网</span>
+        </a>
+        <p>聚焦逆向工程、安卓脱壳、抓包调试与注册机分析的技术内容社区，收录可复现的工具条目与实操档案，服务于逆向学习者与安全研究者。</p>
+      </div>
+      <div class="foot-col">
+        <h4>内容频道</h4>
+        <ul>
+          <li><a href="/#featured">逆向工程</a></li>
+          <li><a href="/#featured">安卓脱壳</a></li>
+          <li><a href="/#featured">抓包调试</a></li>
+          <li><a href="/#featured">注册机分析</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>学习资源</h4>
+        <ul>
+          <li><a href="/#deepdive">深度解析</a></li>
+          <li><a href="/#guide">入门路径</a></li>
+          <li><a href="/#faq">常见问题</a></li>
+          <li><a href="/#rank">工具周榜</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>社区</h4>
+        <ul>
+          <li><a href="/#comments">用户评论</a></li>
+          <li><a href="/#news">相关资讯</a></li>
+          <li><a href="/#timeline">条目时间线</a></li>
+          <li><a href="/#related">相关推荐</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 大牛破解论坛官网 · 内容为技术研究与学习交流用途</span>
+      <span class="disc">站内条目均为示例性技术讨论，涉及工具与档案仅用于安全研究与逆向学习场景，请遵守当地法律法规。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input = document.getElementById('siteSearch');
+  if(!input) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#featuredGrid .card'));
+  var empty = document.getElementById('emptyResult');
+  function normalize(s){ return (s||'').toLowerCase().replace(/\s+/g,''); }
+  function run(){
+    var q = normalize(input.value);
+    var shown = 0;
+    document.body.classList.toggle('searching', !!q);
+    cards.forEach(function(card){
+      var text = normalize(card.textContent);
+      var hit = !q || text.indexOf(q) !== -1;
+      card.style.display = hit ? '' : 'none';
+      if(hit) shown++;
+    });
+    if(q && shown === 0){
+      empty.classList.add('show');
+    }else{
+      empty.classList.remove('show');
+    }
+  }
+  input.addEventListener('input', run);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ input.value=''; run(); }
+  });
+})();
+</script>
+</body>
+  </html>
